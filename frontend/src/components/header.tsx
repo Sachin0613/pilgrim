@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
+import { API_BASE } from "@/lib/api";
 
 export function Header({ title, subtitle }: { title: string; subtitle?: string }) {
   const [ready, setReady] = useState<boolean | null>(null);
   useEffect(() => {
-    fetch("/api/v1/health")
+    fetch(`${API_BASE}/api/v1/health`)
       .then((r) => r.ok)
       .then(setReady)
       .catch(() => setReady(false));

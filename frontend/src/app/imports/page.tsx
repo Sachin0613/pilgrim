@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Header } from "@/components/header";
-import { api } from "@/lib/api";
+import { api, API_BASE } from "@/lib/api";
 
 type Batch = {
   id: string; file_name: string; file_type: string;
@@ -47,7 +47,7 @@ export default function ImportsPage() {
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch(`/api/v1/imports/${fileType}`, { method: "POST", body: fd });
+      const res = await fetch(`${API_BASE}/api/v1/imports/${fileType}`, { method: "POST", body: fd });
       const body = await res.json();
       if (!res.ok) throw new Error(JSON.stringify(body));
       setMsg(`${fileType}: ${body.status} (${body.rows ?? 0} rows)`);

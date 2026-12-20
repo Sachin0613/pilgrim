@@ -1,12 +1,15 @@
 // API client — always same-origin; Next rewrites proxy to FastAPI.
+/** Absolute API origin baked in at build from NEXT_PUBLIC_API_BASE ("" = same origin). */
+export const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "";
+
 export const api = {
   async get<T>(path: string): Promise<T> {
-    const res = await fetch(path, { cache: "no-store" });
+    const res = await fetch(API_BASE + path, { cache: "no-store" });
     if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
     return res.json();
   },
   async send<T>(path: string, method: string, body?: unknown): Promise<T> {
-    const res = await fetch(path, {
+    const res = await fetch(API_BASE + path, {
       method,
       headers: body ? { "Content-Type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,

@@ -1,10 +1,11 @@
 "use client";
 import { Header } from "@/components/header";
+import { API_BASE } from "@/lib/api";
 import { Download, FileSpreadsheet, Banknote, AlertOctagon } from "lucide-react";
 
 const REPORTS = [
   {
-    href: "/api/v1/reports/exceptions.csv",
+    href: `${API_BASE}/api/v1/reports/exceptions.csv`,
     title: "exceptions.csv",
     desc: "The required output file: issue_type, order_id, payment_id, amount, explanation — every open exception in the month.",
     icon: AlertOctagon,
@@ -12,7 +13,7 @@ const REPORTS = [
     bg: "#FEE2E2",
   },
   {
-    href: "/api/v1/reports/settlements.csv",
+    href: `${API_BASE}/api/v1/reports/settlements.csv`,
     title: "settlements.csv",
     desc: "All gateway settlement lines from both gateways: batch, type, entity, amount, fee, GST, date and UTR.",
     icon: FileSpreadsheet,
@@ -20,7 +21,7 @@ const REPORTS = [
     bg: "#E0E7FF",
   },
   {
-    href: "/api/v1/reports/bank.csv",
+    href: `${API_BASE}/api/v1/reports/bank.csv`,
     title: "bank.csv",
     desc: "The company's current account statement with narrations parsed into settlement UTRs and COD remittance references.",
     icon: Banknote,

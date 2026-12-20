@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
 
-const BACKEND =
-  process.env.API_PROXY_TARGET || "http://127.0.0.1:8000";
-
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static export: Vercel serves prebuilt HTML; API calls go direct to
+  // NEXT_PUBLIC_API_BASE (rewrites are incompatible with output: "export";
+  // cacheComponents/partialPrefetching are not yet supported with it either).
+  // trailingSlash emits route/index.html so Vercel's static handler resolves
+  // /exceptions → /exceptions/ → index.html (flat exceptions.html 404s).
+  output: "export",
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -13,17 +15,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  // Browser always calls same-origin /api/*; the Next server proxies to the
-  // FastAPI backend. Works in dev, preview and production (set
-  // API_PROXY_TARGET to the deployed Render URL on Vercel).
-  async rewrites() {
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${BACKEND}/api/:path*`,
-      },
-    ];
   },
 };
 

@@ -166,12 +166,28 @@ Interactive docs at `GET /docs` (Swagger UI). Highlights:
 
 ## Deployment
 
-- **Frontend**: Vercel (Next.js). Set `API_PROXY_TARGET=https://<backend>/` so
-  `/api/*` rewrites reach the deployed backend.
-- **Backend**: Render (`render.yaml` included). Set `DATABASE_URL`,
-  `WEBHOOK_SECRET`, `CORS_ORIGINS`.
+Both apps are live on Vercel (Hobby plan), database on Supabase:
+
+- **Frontend**: **https://reconcileiq-mu.vercel.app** — Next.js 16 static
+  export (`output: "export"` + `trailingSlash`). The API origin is baked into
+  the bundle at build time via `NEXT_PUBLIC_API_BASE`; there are no rewrites.
+- **API**: **https://reconcileiq-api-eight.vercel.app** — FastAPI on Vercel
+  (Python 3.12). Health `/api/v1/health`, OpenAPI `/docs`, CSV exports under
+  `/api/v1/reports/*.csv`.
 - **Database**: Supabase PostgreSQL (Mumbai, ap-south-1) — schema applied via
-  migration `create_finance_tables`.
+  migration `create_finance_tables`; `DATABASE_URL` stored as a Vercel secret
+  (pooler port 6543).
+
+Smoke test:
+
+```bash
+curl -s https://reconcileiq-api-eight.vercel.app/api/v1/dashboard/summary
+curl -s https://reconcileiq-api-eight.vercel.app/api/v1/reports/exceptions.csv | head -3
+```
+
+Note: team-scoped Vercel aliases (`*-sachins-projects-4dc3a9c0.vercel.app`)
+require Vercel SSO; the two custom domains above are the public entry points.
+`render.yaml` remains as an alternative backend target.
 
 ## Key engineering decisions
 

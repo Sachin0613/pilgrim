@@ -177,3 +177,37 @@ No paid APIs used.
 - Supabase Auth + role-based access for finance vs auditor.
 - Settlement ageing curves and a courier scorecard.
 - Webhook replay UI (re-drive failed events from the monitor page).
+
+## 13. Deployment (2026-12-20)
+
+- **API → Vercel**: project `reconcileiq-api`, FastAPI framework preset,
+  entrypoint `app` in `app/main.py`; secrets `DATABASE_URL` (Supabase pooler,
+  port 6543, `prepare_threshold=None` for psycopg3) + `WEBHOOK_SECRET`.
+  Live at https://reconcileiq-api-eight.vercel.app — verified: health ok,
+  ready database connected, summary as_of 2026-12-09 open 57 balanced
+  unexplained 0, exceptions.csv 58 lines with the exact required header.
+- **Frontend → Vercel**: project `reconcileiq-web`. Two hard platform
+  constraints shaped the recipe:
+  1. Any strict-JSON object sent as `files[].data` is coerced to an object and
+     rejected (`data should be string`) — so `package.json` / `tsconfig.json`
+     can never ride the upload API (BOM workaround also fails: Turbopack
+     rejects BOM'd package.json with `expected value at line 1 column 1`).
+  2. `framework: nextjs` fatally requires `next` in the uploaded package.json
+     manifest (`NEXT_NO_VERSION`). Probe proof: an installCommand that writes a
+     correct package.json (`NEXT=16.5.3` read back from disk) still fails —
+     detection reads the uploaded manifest, not the build directory.
+  Working recipe: deployment `project_settings.framework = "vite"` (enum-valid,
+  no fatal detection), `installCommand = "true"`, `buildCommand` decodes
+  `PKG_JSON_B64` + `TS_JSON_B64` env vars → `npm install` → `next build`,
+  `outputDirectory = "out"` with `output: "export"` + `trailingSlash: true`
+  (flat `route.html` 404s under Vercel static serving; `route/index.html`
+  works). Tailwind v4 only compiles when `turbopack.rules["*.css"].loaders =
+  ["@tailwindcss/turbopack"]` is present — otherwise the export ships ~4KB of
+  unstyled CSS (caught by grepping utilities out of the export).
+  `NEXT_PUBLIC_API_BASE` bakes the API origin into the client bundle;
+  rewrites are incompatible with static export and FastAPI CORS is `*`.
+  Live at https://reconcileiq-mu.vercel.app — all six routes return 200 with
+  styles and the baked API host confirmed in the deployed chunks.
+- Team aliases (`*-sachins-projects-4dc3a9c0.vercel.app`) sit behind Vercel
+  SSO (`ssoProtection: all_except_custom_domains`); only the auto custom
+  domains above are publicly openable without login.

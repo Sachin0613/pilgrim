@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Header } from "@/components/header";
 import { IssueBadge, StatusBadge } from "@/components/status-badge";
-import { api, rs, type ExceptionItem, ISSUE_META } from "@/lib/api";
+import { api, rs, API_BASE, type ExceptionItem, ISSUE_META } from "@/lib/api";
 import { X, Search, Download, CheckCircle2, StickyNote } from "lucide-react";
 
 export default function ExceptionsPage() {
@@ -91,7 +91,7 @@ export default function ExceptionsPage() {
             {types.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
           <a
-            href="/api/v1/reports/exceptions.csv"
+            href={`${API_BASE}/api/v1/reports/exceptions.csv`}
             className="flex items-center gap-1.5 text-sm font-medium text-[#4F46E5] border border-indigo-200 bg-indigo-50 px-3 py-2 rounded-lg hover:bg-indigo-100"
           >
             <Download size={14} /> exceptions.csv
