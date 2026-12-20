@@ -1,8 +1,21 @@
 """Build canonical records from the database so the engine runs on DB state."""
 from __future__ import annotations
 
+from datetime import timezone, timedelta
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def _ist(dt):
+    """Normalise a DB timestamp to IST so date boundaries match the CSV path."""
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=IST)
+    return dt.astimezone(IST)
 
 from app.models.orm import (
     Order, Payment, Refund, Chargeback, Settlement, CodRemittance, BankTransaction,
@@ -11,9 +24,9 @@ from app.models.orm import (
 
 def canonical_from_db(db: Session) -> dict[str, list[dict]]:
     orders = [{
-        "order_id": o.order_id, "placed_at": o.placed_at, "total_paise": o.total_paise,
+        "order_id": o.order_id, "placed_at": _ist(o.placed_at), "total_paise": o.total_paise,
         "payment_method": o.payment_method, "gateway": o.gateway or "",
-        "financial_status": o.financial_status, "delivered_at": o.delivered_at,
+        "financial_status": o.financial_status, "delivered_at": _ist(o.delivered_at),
     } for o in db.execute(select(Order)).scalars()]
 
     rp, cf = [], []
@@ -23,20 +36,20 @@ def canonical_from_db(db: Session) -> dict[str, list[dict]]:
                 "id": p.payment_id, "order_receipt": p.order_ref,
                 "amount_paise": p.amount_paise, "status": p.status,
                 "fee_paise": p.fee_paise, "tax_paise": p.tax_paise,
-                "created_at": p.occurred_at,
+                "created_at": _ist(p.occurred_at),
             })
         else:
             cf.append({
                 "cf_payment_id": p.payment_id, "order_id": p.order_ref,
                 "amount_paise": p.amount_paise, "status": p.status,
                 "service_charge_paise": p.fee_paise, "service_tax_paise": p.tax_paise,
-                "payment_time": p.occurred_at,
+                "payment_time": _ist(p.occurred_at),
             })
 
     refunds = [{
         "refund_id": r.refund_id, "gateway": r.gateway, "order_id": r.order_ref,
         "payment_id": r.payment_ref, "amount_paise": r.amount_paise,
-        "status": r.status, "created_at": r.occurred_at,
+        "status": r.status, "created_at": _ist(r.occurred_at),
     } for r in db.execute(select(Refund)).scalars()]
 
     chargebacks = [{

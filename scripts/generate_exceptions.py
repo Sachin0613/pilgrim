@@ -13,7 +13,7 @@ from app.services.pipeline import run_reconciliation, export_exceptions_csv
 def main():
     data_dir = ROOT / "data"
     out = ROOT / "output" / "exceptions.csv"
-    ds = Dataset(data_dir)
+    ds = Dataset.from_csv(data_dir)
     result = run_reconciliation(ds)
     export_exceptions_csv(result, out)
 

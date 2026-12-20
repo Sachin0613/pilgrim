@@ -261,7 +261,7 @@ def reconcile_cod(views: Iterable[CodView], as_of: date = DEFAULT_AS_OF) -> list
                 amount_paise=short,
                 explanation=(
                     f"The courier collected ₹{c.collected_paise / 100:.2f} but remitted "
-                    f"₹{c.remitted_paise / 100:.2f},  ₹{short / 100:.2f} short."
+                    f"₹{c.remitted_paise / 100:.2f}, ₹{short / 100:.2f} short."
                 ),
             ))
     return out

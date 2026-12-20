@@ -17,10 +17,25 @@ def _make_engine():
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
     if "pooler.supabase.com" in url:
-        # Supabase transaction-mode pooler: no holding connections open
+        # Supabase transaction-mode pooler: no holding connections open, and
+        # server-side prepared statements collide across pooled backends
+        # ("prepared statement already exists"), so disable them per connection.
         from sqlalchemy.pool import NullPool
         kwargs["poolclass"] = NullPool
-    return create_engine(url, **kwargs)
+    engine = create_engine(url, **kwargs)
+    if "pooler.supabase.com" in url:
+        from sqlalchemy import event
+
+        @event.listens_for(engine, "connect")
+        def _disable_prepare(dbapi_conn, _record):
+            # psycopg3 auto-prepares statements after N executions; on a
+            # transaction pooler those names collide across sessions
+            # ("prepared statement _pg3_0 already exists"). None = never prepare.
+            try:
+                dbapi_conn.prepare_threshold = None
+            except Exception:
+                pass
+    return engine
 
 
 engine = None

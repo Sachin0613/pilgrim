@@ -30,6 +30,15 @@ app.include_router(webhooks.router)
 app.include_router(reports.router)
 
 
+@app.get("/")
+def root():
+    return {
+        "service": "reconcileiq-api",
+        "docs": "/docs",
+        "health": "/api/v1/health",
+    }
+
+
 @app.get("/api/v1/health")
 def health():
     return {"status": "ok", "service": "reconcileiq-api"}

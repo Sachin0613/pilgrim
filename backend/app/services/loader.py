@@ -23,6 +23,13 @@ from .reconciliation import (
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
+def _ist(v):
+    """Normalise an aware datetime to IST (canonical display timezone)."""
+    if isinstance(v, datetime) and v.tzinfo is not None:
+        return v.astimezone(IST)
+    return v
+
+
 def _p(value) -> int:
     return rupees_to_paise(value)
 
@@ -42,12 +49,12 @@ def canonical_from_csv(data_dir: str | Path) -> dict[str, list[dict]]:
     for r in _read_csv(d / "store_orders.csv"):
         orders.append({
             "order_id": r["order_id"],
-            "placed_at": datetime.fromisoformat(r["created_at"]),
+            "placed_at": _ist(datetime.fromisoformat(r["created_at"])),
             "total_paise": _p(r["total"]),
             "payment_method": r["payment_method"],
             "gateway": r["gateway"] or "",
             "financial_status": r["financial_status"],
-            "delivered_at": datetime.fromisoformat(r["delivered_at"]) if r["delivered_at"] else None,
+            "delivered_at": _ist(datetime.fromisoformat(r["delivered_at"])) if r["delivered_at"] else None,
         })
 
     rp = [{
@@ -57,7 +64,7 @@ def canonical_from_csv(data_dir: str | Path) -> dict[str, list[dict]]:
         "status": r["status"],
         "fee_paise": int(r["fee"]),
         "tax_paise": int(r["tax"]),
-        "created_at": datetime.fromtimestamp(int(r["created_at"]), tz=timezone.utc),
+        "created_at": _ist(datetime.fromtimestamp(int(r["created_at"]), tz=timezone.utc)),
     } for r in _read_csv(d / "razorpay_payments.csv")]
 
     cf = [{
@@ -77,7 +84,7 @@ def canonical_from_csv(data_dir: str | Path) -> dict[str, list[dict]]:
         "payment_id": r["payment_id"],
         "amount_paise": _p(r["amount"]),
         "status": r["status"],
-        "created_at": datetime.fromisoformat(r["created_at"]),
+        "created_at": _ist(datetime.fromisoformat(r["created_at"])),
     } for r in _read_csv(d / "refunds.csv")]
 
     chargebacks = [{

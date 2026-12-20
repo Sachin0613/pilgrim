@@ -11,11 +11,11 @@ COD_MISSING_REMITTANCE,PG104138,,559.20,The COD order was delivered on 2026-11-2
 COD_MISSING_REMITTANCE,PG104273,,678.30,The COD order was delivered on 2026-11-03 and the courier has not remitted ₹678.30 within the 10-day window.
 COD_MISSING_REMITTANCE,PG104322,,528.20,The COD order was delivered on 2026-11-14 and the courier has not remitted ₹528.20 within the 10-day window.
 COD_MISSING_REMITTANCE,PG104374,,878.40,The COD order was delivered on 2026-11-17 and the courier has not remitted ₹878.40 within the 10-day window.
-COD_SHORT_REMITTANCE,PG101333,642491485961,150.00,"The courier collected ₹1348.50 but remitted ₹1198.50,  ₹150.00 short."
-COD_SHORT_REMITTANCE,PG102367,027679918244,100.00,"The courier collected ₹549.00 but remitted ₹449.00,  ₹100.00 short."
-COD_SHORT_REMITTANCE,PG103199,832420095410,100.00,"The courier collected ₹799.00 but remitted ₹699.00,  ₹100.00 short."
-COD_SHORT_REMITTANCE,PG103552,629772916169,100.00,"The courier collected ₹798.00 but remitted ₹698.00,  ₹100.00 short."
-COD_SHORT_REMITTANCE,PG104372,716892321711,100.00,"The courier collected ₹899.00 but remitted ₹799.00,  ₹100.00 short."
+COD_SHORT_REMITTANCE,PG101333,642491485961,150.00,"The courier collected ₹1348.50 but remitted ₹1198.50, ₹150.00 short."
+COD_SHORT_REMITTANCE,PG102367,027679918244,100.00,"The courier collected ₹549.00 but remitted ₹449.00, ₹100.00 short."
+COD_SHORT_REMITTANCE,PG103199,832420095410,100.00,"The courier collected ₹799.00 but remitted ₹699.00, ₹100.00 short."
+COD_SHORT_REMITTANCE,PG103552,629772916169,100.00,"The courier collected ₹798.00 but remitted ₹698.00, ₹100.00 short."
+COD_SHORT_REMITTANCE,PG104372,716892321711,100.00,"The courier collected ₹899.00 but remitted ₹799.00, ₹100.00 short."
 DUPLICATE_PAYMENT,PG100986,6205587187,719.20,The order was charged 2 times successfully and the extra charge of ₹719.20 was never refunded.
 DUPLICATE_PAYMENT,PG101955,3800960584,1198.50,The order was charged 2 times successfully and the extra charge of ₹1198.50 was never refunded.
 DUPLICATE_PAYMENT,PG102291,8607803914,2427.30,The order was charged 2 times successfully and the extra charge of ₹2427.30 was never refunded.
@@ -51,7 +51,7 @@ REFUND_FAILED,PG104172,pay_axwTPCmaB5UKm8,498.00,"The gateway reported that the 
 REFUND_FAILED,PG104189,9639052986,1198.50,"The gateway reported that the refund of ₹1198.50 to the customer failed, so the money was never returned."
 SETTLEMENT_MISSING,PG100231,3889041823,1017.45,Payment 3889041823 of ₹1017.45 was captured on 2026-11-09 but never appears in any settlement batch.
 SETTLEMENT_MISSING,PG100579,pay_hwnQYMeXcZJwxB,958.40,Payment pay_hwnQYMeXcZJwxB of ₹958.40 was captured on 2026-11-25 but never appears in any settlement batch.
-SETTLEMENT_MISSING,PG101424,pay_kSghNrLCKVs4S6,1199.00,Payment pay_kSghNrLCKVs4S6 of ₹1199.00 was captured on 2026-11-08 but never appears in any settlement batch.
+SETTLEMENT_MISSING,PG101424,pay_kSghNrLCKVs4S6,1199.00,Payment pay_kSghNrLCKVs4S6 of ₹1199.00 was captured on 2026-11-09 but never appears in any settlement batch.
 SETTLEMENT_MISSING,PG101879,9131261832,549.00,Payment 9131261832 of ₹549.00 was captured on 2026-11-21 but never appears in any settlement batch.
 SETTLEMENT_MISSING,PG103482,pay_ieYje6XD4pm9Cu,898.00,Payment pay_ieYje6XD4pm9Cu of ₹898.00 was captured on 2026-11-27 but never appears in any settlement batch.
 SETTLEMENT_MISSING,PG104059,pay_2N2bhMrvtEzbr5,799.00,Payment pay_2N2bhMrvtEzbr5 of ₹799.00 was captured on 2026-11-02 but never appears in any settlement batch.

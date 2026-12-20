@@ -68,6 +68,7 @@ def execute_run(db: Session, data_dir: str | None = None) -> ReconciliationRun:
         if fp in existing:
             row = existing[fp]
             row.run_id = run.id
+            row.explanation = e.explanation  # keep text in sync with rules
             if row.status == "resolved":
                 # same problem found again -> reopen
                 row.status = "open"
