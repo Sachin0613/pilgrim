@@ -1,0 +1,58 @@
+issue_type,order_id,payment_id,amount,explanation
+BANK_CREDIT_MISSING,,setl_t7rhN3EfRde7,79720.43,Settlement setl_t7rhN3EfRde7 (UTR231010945975) of ₹79720.43 was due on 2026-11-13 but no matching bank credit exists.
+BANK_CREDIT_SHORT,,84124710,250.00,"The bank credited ₹23383.04 against settlement 84124710 of ₹23633.04, ₹250.00 short."
+COD_MISSING_REMITTANCE,PG100100,,498.00,The COD order was delivered on 2026-11-10 and the courier has not remitted ₹498.00 within the 10-day window.
+COD_MISSING_REMITTANCE,PG100388,,1499.00,The COD order was delivered on 2026-11-11 and the courier has not remitted ₹1499.00 within the 10-day window.
+COD_MISSING_REMITTANCE,PG101225,,2548.30,The COD order was delivered on 2026-11-12 and the courier has not remitted ₹2548.30 within the 10-day window.
+COD_MISSING_REMITTANCE,PG102113,,385.75,The COD order was delivered on 2026-11-22 and the courier has not remitted ₹385.75 within the 10-day window.
+COD_MISSING_REMITTANCE,PG102702,,958.40,The COD order was delivered on 2026-11-20 and the courier has not remitted ₹958.40 within the 10-day window.
+COD_MISSING_REMITTANCE,PG103598,,1598.00,The COD order was delivered on 2026-11-13 and the courier has not remitted ₹1598.00 within the 10-day window.
+COD_MISSING_REMITTANCE,PG104138,,559.20,The COD order was delivered on 2026-11-21 and the courier has not remitted ₹559.20 within the 10-day window.
+COD_MISSING_REMITTANCE,PG104273,,678.30,The COD order was delivered on 2026-11-03 and the courier has not remitted ₹678.30 within the 10-day window.
+COD_MISSING_REMITTANCE,PG104322,,528.20,The COD order was delivered on 2026-11-14 and the courier has not remitted ₹528.20 within the 10-day window.
+COD_MISSING_REMITTANCE,PG104374,,878.40,The COD order was delivered on 2026-11-17 and the courier has not remitted ₹878.40 within the 10-day window.
+COD_SHORT_REMITTANCE,PG101333,642491485961,150.00,"The courier collected ₹1348.50 but remitted ₹1198.50,  ₹150.00 short."
+COD_SHORT_REMITTANCE,PG102367,027679918244,100.00,"The courier collected ₹549.00 but remitted ₹449.00,  ₹100.00 short."
+COD_SHORT_REMITTANCE,PG103199,832420095410,100.00,"The courier collected ₹799.00 but remitted ₹699.00,  ₹100.00 short."
+COD_SHORT_REMITTANCE,PG103552,629772916169,100.00,"The courier collected ₹798.00 but remitted ₹698.00,  ₹100.00 short."
+COD_SHORT_REMITTANCE,PG104372,716892321711,100.00,"The courier collected ₹899.00 but remitted ₹799.00,  ₹100.00 short."
+DUPLICATE_PAYMENT,PG100986,6205587187,719.20,The order was charged 2 times successfully and the extra charge of ₹719.20 was never refunded.
+DUPLICATE_PAYMENT,PG101955,3800960584,1198.50,The order was charged 2 times successfully and the extra charge of ₹1198.50 was never refunded.
+DUPLICATE_PAYMENT,PG102291,8607803914,2427.30,The order was charged 2 times successfully and the extra charge of ₹2427.30 was never refunded.
+DUPLICATE_PAYMENT,PG103813,pay_GGr4yY3pfPseKX,1917.60,The order was charged 2 times successfully and the extra charge of ₹1917.60 was never refunded.
+ORPHAN_PAYMENT,,pay_4GUn9H2dHtyFFK,799.00,"Payment pay_4GUn9H2dHtyFFK of ₹799.00 references order PG120366, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_5bvnNByBysqCRi,1098.00,"Payment pay_5bvnNByBysqCRi of ₹1098.00 references order PG953665, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_85ctFqb6MR3Jsb,799.00,"Payment pay_85ctFqb6MR3Jsb of ₹799.00 references order PG120151, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_CXph9AFMvSvTKw,499.00,"Payment pay_CXph9AFMvSvTKw of ₹499.00 references order PG914441, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_KsHhkpVJ2cyANK,499.00,"Payment pay_KsHhkpVJ2cyANK of ₹499.00 references order PG950081, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_Lq2VVKBZMB6NCd,799.00,"Payment pay_Lq2VVKBZMB6NCd of ₹799.00 references order PG120053, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_Lr9HXVJYqVwKiR,649.00,"Payment pay_Lr9HXVJYqVwKiR of ₹649.00 references order PG986829, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_NTQaxis3kcnGTm,899.00,"Payment pay_NTQaxis3kcnGTm of ₹899.00 references order PG940139, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_RMwLqHeGLRyMDq,649.00,"Payment pay_RMwLqHeGLRyMDq of ₹649.00 references order PG941819, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_UujPGAP8TVcqTP,999.00,"Payment pay_UujPGAP8TVcqTP of ₹999.00 references order PG120012, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_Xc5eaFQTMmJQNT,999.00,"Payment pay_Xc5eaFQTMmJQNT of ₹999.00 references order PG120328, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_ZF7NfgKgbuqAYZ,499.00,"Payment pay_ZF7NfgKgbuqAYZ of ₹499.00 references order PG120429, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_i7twMDq8g3tbiE,999.00,"Payment pay_i7twMDq8g3tbiE of ₹999.00 references order PG120289, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_jxr7A2EtMKbrnY,999.00,"Payment pay_jxr7A2EtMKbrnY of ₹999.00 references order PG120525, which does not exist in the store orders export."
+ORPHAN_PAYMENT,,pay_wSgFVMhJy5AYFz,499.00,"Payment pay_wSgFVMhJy5AYFz of ₹499.00 references order PG120841, which does not exist in the store orders export."
+PAID_BUT_FAILED,PG100439,pay_vBDpL3y2PGnYDg,1198.50,"The store marks this order paid but the razorpay payment of ₹1198.50 failed, so no money was received."
+PAID_BUT_FAILED,PG101724,7433112483,809.10,"The store marks this order paid but the cashfree payment of ₹809.10 failed, so no money was received."
+PAID_BUT_FAILED,PG102554,pay_kTaVQ2q4ST72Jm,460.75,"The store marks this order paid but the razorpay payment of ₹460.75 failed, so no money was received."
+PAID_BUT_FAILED,PG102851,pay_zrLaKBXvZ3xZxY,1278.40,"The store marks this order paid but the razorpay payment of ₹1278.40 failed, so no money was received."
+PAID_BUT_FAILED,PG104737,pay_8XvNpB8CR2Tsy2,363.10,"The store marks this order paid but the razorpay payment of ₹363.10 failed, so no money was received."
+PAYMENT_AMOUNT_MISMATCH,PG100578,pay_wQ75QqRqp3UPEB,200.00,"Only ₹518.20 was captured against an order value of ₹718.20, leaving ₹200.00 unpaid."
+PAYMENT_AMOUNT_MISMATCH,PG100899,pay_XgMy97iRqejNAv,50.00,"Only ₹1094.95 was captured against an order value of ₹1144.95, leaving ₹50.00 unpaid."
+PAYMENT_AMOUNT_MISMATCH,PG102267,pay_stp83vjUb24swy,200.00,"Only ₹798.00 was captured against an order value of ₹998.00, leaving ₹200.00 unpaid."
+PAYMENT_AMOUNT_MISMATCH,PG104207,pay_9cLuWvzasfAPLe,150.00,"Only ₹178.20 was captured against an order value of ₹328.20, leaving ₹150.00 unpaid."
+PAYMENT_AMOUNT_MISMATCH,PG104690,4956225650,50.00,"Only ₹698.50 was captured against an order value of ₹748.50, leaving ₹50.00 unpaid."
+REFUND_FAILED,PG101554,pay_hJPJ8Va7zSTgHC,448.20,"The gateway reported that the refund of ₹448.20 to the customer failed, so the money was never returned."
+REFUND_FAILED,PG102478,pay_Fs9jQMFXLnCD7h,549.00,"The gateway reported that the refund of ₹549.00 to the customer failed, so the money was never returned."
+REFUND_FAILED,PG104172,pay_axwTPCmaB5UKm8,498.00,"The gateway reported that the refund of ₹498.00 to the customer failed, so the money was never returned."
+REFUND_FAILED,PG104189,9639052986,1198.50,"The gateway reported that the refund of ₹1198.50 to the customer failed, so the money was never returned."
+SETTLEMENT_MISSING,PG100231,3889041823,1017.45,Payment 3889041823 of ₹1017.45 was captured on 2026-11-09 but never appears in any settlement batch.
+SETTLEMENT_MISSING,PG100579,pay_hwnQYMeXcZJwxB,958.40,Payment pay_hwnQYMeXcZJwxB of ₹958.40 was captured on 2026-11-25 but never appears in any settlement batch.
+SETTLEMENT_MISSING,PG101424,pay_kSghNrLCKVs4S6,1199.00,Payment pay_kSghNrLCKVs4S6 of ₹1199.00 was captured on 2026-11-08 but never appears in any settlement batch.
+SETTLEMENT_MISSING,PG101879,9131261832,549.00,Payment 9131261832 of ₹549.00 was captured on 2026-11-21 but never appears in any settlement batch.
+SETTLEMENT_MISSING,PG103482,pay_ieYje6XD4pm9Cu,898.00,Payment pay_ieYje6XD4pm9Cu of ₹898.00 was captured on 2026-11-27 but never appears in any settlement batch.
+SETTLEMENT_MISSING,PG104059,pay_2N2bhMrvtEzbr5,799.00,Payment pay_2N2bhMrvtEzbr5 of ₹799.00 was captured on 2026-11-02 but never appears in any settlement batch.
+SETTLEMENT_MISSING,PG104827,7100124334,1098.00,Payment 7100124334 of ₹1098.00 was captured on 2026-11-27 but never appears in any settlement batch.
